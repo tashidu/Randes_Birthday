@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission: Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Matrix Background -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div class="hud-layer">
+        <div class="hud-corner top-left"></div>
+        <div class="hud-corner top-right"></div>
+        <div class="hud-corner bottom-left"></div>
+        <div class="hud-corner bottom-right"></div>
+        <div class="hud-stat" style="top: 20px; left: 50%; transform: translateX(-50%);">SYSTEM: SECURE</div>
+        <div class="hud-stat" style="bottom: 20px; left: 20px;">TARGET: BROTHER</div>
+        <div class="hud-stat" style="bottom: 20px; right: 20px;">AGE: 14</div>
+    </div>
+
+    <!-- PHASE 1: Lock Screen -->
+    <div id="phase-lock" class="screen active">
+        <div class="mission-briefing">
+            <h1>CLASSIFIED MISSION</h1>
+            <p>AGENT: <span class="highlight">BROTHER</span></p>
+            <p>STATUS: <span class="alert">LOCKED</span></p>
+            <p>OBJECTIVE: UNLOCK BIRTHDAY PROTOCOL</p>
+            <button id="btn-initialize" class="cyber-btn">
+                <span class="btn-text">INITIALIZE UNLOCK</span>
+                <span class="glitch"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- PHASE 2: Decryption -->
+    <div id="phase-decrypt" class="screen hidden">
+        <div class="decryption-container">
+            <p class="decryption-text">DECRYPTING SECURITY PROTOCOLS...</p>
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar-fill"></div>
+            </div>
+            <div id="code-stream"></div>
+        </div>
+    </div>
+
+    <!-- PHASE 3: Hacker Identity Reveal -->
+    <div id="phase-identity" class="screen hidden">
+        <div class="hacker-frame">
+            <img src="Image/WhatsApp Image 2026-02-18 at 12.05.04 PM (1).jpeg" alt="Hacker Identity" class="hacker-img">
+            <div class="glitch-overlay"></div>
+        </div>
+        <h2 class="hacker-name">IDENTITY MATCHED: <span class="highlight">BROTHER</span></h2>
+        <button id="btn-grant-access" class="cyber-btn">
+            CONFIRM IDENTITY & GRANT ACCESS
+        </button>
+    </div>
+
+    <!-- PHASE 4: Main Content / Surprise Reveal -->
+    <div id="phase-main" class="screen hidden">
+        <header>
+            <h1 id="typewriter-text" class="neon-text"></h1>
+            <p class="subtitle">Mission Accomplished, Agent.</p>
+        </header>
+
+        <section class="slideshow-container">
+            <div class="slideshow-frame">
+                <div class="slide-counter">IMAGE <span id="current-slide">1</span> / <span id="total-slides">18</span></div>
+                <img id="slide-image" src="" alt="Birthday Memory" class="slide-img">
+                <div class="scan-line"></div>
+            </div>
+            
+            <div class="controls">
+                <button id="prev-btn" class="cyber-btn sm">PREV</button>
+                <button id="pause-btn" class="cyber-btn sm">PAUSE</button>
+                <button id="next-btn" class="cyber-btn sm">NEXT</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>Have an awesome year ahead!</p>
+        </footer>
+    </div>
+
+    <!-- Audio Element (Optional, user needs to interact to play) -->
+    <!-- <audio id="bg-music" src="path/to/music.mp3" loop></audio> -->
+
+    <script src="script.js"></script>
+</body>
+</html>
